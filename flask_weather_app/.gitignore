@@ -1,0 +1,23 @@
+# Bytecode cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Virtual environments
+.weather_venv/
+
+# Environment variables
+.env
+
+# SQLite databases
+instance/*.db
+*.sqlite3
+
+# IDE settings
+.vscode/
+.idea/
+
+# Flask / Python logs
+*.log
+
+

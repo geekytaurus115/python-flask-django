@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Lookup{% endblock %}
+
+{% block content %}
+  <section class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="card-title h3 mb-3 text-center">Search City Weather</h1>
+          <form method="post" class="row g-3">
+            <div class="col-md-9">
+              <label class="form-label visually-hidden" for="city">City</label>
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                id="city"
+                name="city"
+                placeholder="Enter city name"
+                value="{{ request.form.city or '' }}"
+                required
+              >
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">Get Weather</button>
+            </div>
+          </form>
+
+          {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} mt-4" role="alert">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          {% if error %}
+            <div class="alert alert-danger mt-4" role="alert">
+              {{ error }}
+            </div>
+          {% elif weather %}
+            <div class="alert alert-success mt-4" role="alert">
+              Showing latest weather data for <strong>{{ weather.city }}</strong>.
+            </div>
+          {% endif %}
+
+          {% if weather %}
+            <div class="weather-card mt-4 {{ weather.theme or 'weather-card--default' }}">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h2 class="h4 mb-2">{{ weather.city }}</h2>
+                  <p class="mb-1 lead">{{ weather.description }}</p>
+                  <p class="mb-0 text-muted">
+                    Humidity: {{ weather.humidity }}%
+                  </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                  <p class="display-5 fw-semibold mb-0">
+                    {{ "%.1f"|format(weather.temperature_c) }}°C
+                  </p>
+                  {% if weather.icon %}
+                    <img
+                      src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                      alt="{{ weather.description }} icon"
+                      class="weather-icon mt-2"
+                    >
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row justify-content-center mt-5">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h2 class="h5 mb-0">Recent Searches</h2>
+          <span class="badge text-bg-light">
+            Last {{ recent_searches|length }} entr{% if recent_searches|length == 1 %}y{% else %}ies{% endif %}
+          </span>
+        </div>
+        <div class="card-body">
+          {% if recent_searches %}
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">City</th>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Temperature (°C)</th>
+                    <th scope="col">Humidity (%)</th>
+                    <th scope="col">Searched At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for entry in recent_searches %}
+                    <tr>
+                      <td>{{ entry.city }}</td>
+                      <td>{{ entry.description }}</td>
+                      <td>{{ "%.1f"|format(entry.temperature_c) }}</td>
+                      <td>{{ entry.humidity }}</td>
+                      <td>
+                        {{ entry.searched_at.strftime("%d %b %Y, %H:%M") if entry.searched_at }}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="mb-0 text-muted">No searches yet. Submit a city to get started!</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
