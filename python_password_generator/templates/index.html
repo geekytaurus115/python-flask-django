@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Secure Password Generator</h1>
+        <form method="POST">
+            <label for="length">Password Length</label>
+            <input id="length" type="number" name="length" value="12" min="4" max="50" required>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" name="useupper" checked>
+                    Include Uppercase
+                </label>
+                <label>
+                    <input type="checkbox" name="usedigits" checked>
+                    Include Digits
+                </label>
+                <label>
+                    <input type="checkbox" name="usesymbols" checked>
+                    Include Symbols
+                </label>
+            </div>
+
+            <button type="submit">Generate Password</button>
+        </form>
+
+        {% if password %}
+            <div class="result">
+                <h2>Your Password:</h2>
+                <p class="password">{{ password }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

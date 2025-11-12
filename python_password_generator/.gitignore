@@ -1,0 +1,21 @@
+# Byte-compiled / cache files
+__pycache__/
+**/_pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / tooling
+.vscode/
+.idea/
+*.swp
+
+# Environment variables / secrets
+.env.local
+.flaskenv
+.python-version
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
