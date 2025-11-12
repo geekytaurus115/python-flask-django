@@ -1,9 +1,9 @@
-# Cyber Password Generator
+# Password Generator
 
 This is a minimal Flask app that generates secure passwords with a cool UI.
 
-## How it looks like:
-[app screenshot](imgs/app_ss.png)
+## How It Looks
+![App screenshot](imgs/app_ss.png)
 
 ## Features
 - Adjustable password length (4–50 characters).
@@ -20,13 +20,17 @@ This is a minimal Flask app that generates secure passwords with a cool UI.
    git clone <repo-url>
    cd python_password_generator
    ```
-2. Run the Flask server:
+2. Install dependencies (for a fresh environment):
+   ```bash
+   python -m pip install flask
+   ```
+3. Run the Flask server:
    ```bash
    flask --app app run
    or
    python app.py
    ```
-3. Open your browser to `http://127.0.0.1:5000`.
+4. Open your browser to `http://127.0.0.1:5000`.
 
 ## Project Structure
 - `app.py` – Flask routes and form handling.
